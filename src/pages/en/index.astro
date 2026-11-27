@@ -9,7 +9,7 @@ import SectionContributors from '../../components/SectionContributors.astro';
 import SectionContact from '../../components/SectionContact.astro';
 import { getHero, getAbout, getTeamIntro, getContact, getFooter, getCoproduction } from '../../lib/singletons';
 import SectionFunders from '../../components/SectionFunders.astro';
-import SectionPublications from '../components/SectionPublications.astro';
+import SectionPublications from '../../components/SectionPublications.astro';
 
 const [hero, about, coproduction, teamIntro, contact, footer] = await Promise.all([
   getHero(),
@@ -33,7 +33,7 @@ const [hero, about, coproduction, teamIntro, contact, footer] = await Promise.al
         { id: 'coproduction', data: coproduction },
       ]}
     />
-    <SectionPublications locale="de" />
+    <SectionPublications locale="en" />
     <SectionTexts
       locale="en"
       blocks={[
