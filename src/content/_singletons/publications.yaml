@@ -1,0 +1,12 @@
+heading:
+  de: "Publikationen"
+  en: "Publications"
+items:
+  - title:
+      de: "Zine (Deutsch)"
+      en: "Zine (German)"
+    url: /zines/zine-de.pdf
+  - title:
+      de: "Zine (Englisch)"
+      en: "Zine (English)"
+    url: /zines/zine-en.pdf

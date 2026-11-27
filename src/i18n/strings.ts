@@ -7,6 +7,7 @@ export const ui = {
     nav: {
       locations: 'Orte',
       about: 'Über',
+      publications: 'Publikationen',
       team: 'Team',
       gallery: 'Galerie',
       contact: 'Kontakt',
@@ -37,6 +38,7 @@ export const ui = {
     nav: {
       locations: 'Locations',
       about: 'About',
+      publications: 'Publications',
       team: 'Team',
       gallery: 'Gallery',
       contact: 'Contact',

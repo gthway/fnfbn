@@ -93,3 +93,10 @@ export const getImprint = () =>
   read<LegalPageData>('imprint', { title: 'Impressum', body: '' });
 export const getPrivacy = () =>
   read<LegalPageData>('privacy', { title: 'Datenschutz', body: '' });
+
+export interface PublicationsData {
+  heading: Bilingual;
+  items: { title: Bilingual; url: string }[];
+}
+export const getPublications = () =>
+  read<PublicationsData>('publications', { heading: emptyBi, items: [] });

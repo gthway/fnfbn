@@ -1,0 +1,58 @@
+---
+import type { Locale } from '../i18n/strings';
+import { pickLang } from '../i18n/strings';
+import { getPublications } from '../lib/singletons';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const data = await getPublications();
+const heading = pickLang(data.heading, locale) ?? '';
+---
+
+<section id="publications" class="publications">
+  <h2>{heading}</h2>
+  <ul class="pub-list">
+    {data.items.map((item) => (
+      <li>
+        <a class="pub-link" href={item.url} target="_blank" rel="noopener noreferrer">
+          <span>{pickLang(item.title, locale)}&nbsp;&nbsp;→</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .publications {
+    padding: clamp(48px, 6vw, 64px) var(--padding-section-h);
+    text-align: center;
+  }
+  .publications h2 {
+    margin: 0 0 var(--space-6);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(28px, 3.6vw, 36px);
+    line-height: 1.1;
+  }
+  .pub-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-5);
+  }
+  .pub-link {
+    display: block;
+    padding: 16px var(--space-6);
+    background: var(--color-card-cta-bg);
+    color: var(--color-fg);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: filter var(--dur-base) var(--ease-out);
+  }
+  .pub-link:hover {
+    filter: brightness(0.96);
+  }
+</style>
